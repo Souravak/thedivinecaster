@@ -10,7 +10,7 @@ export default function About() {
   return (
     <section className="wrap page">
       <h1>Find me everywhere</h1>
-      <p className="lead">I’m Sourav, a video creator from Kerala, India. TheDIVINEcasteR is tech talks, unboxing and reviews. DIVINES GAMING is where I play. I also run channels for travel, music and computer help.</p>
+      <p className="lead">I’m Sourav, a video creator from Kerala, India. TheDIVINEcasteR is tech talks, unboxing and reviews. DIVINES GAMING is where I play. I also run channels for travel, music and computer help, plus four made with AI.</p>
       <ul className="profiles">
         {profiles.map((p) => (
           <li key={p.key}>

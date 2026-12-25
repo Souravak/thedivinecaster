@@ -6,6 +6,10 @@ import dg from '../assets/images/profile-picture-dg.jpg';
 import srv from '../assets/images/srv.webp';
 import music from '../assets/images/music-heart.webp';
 import support from '../assets/images/pc-support.webp';
+import garage from '../assets/images/mamante-garage.webp';
+import vandi from '../assets/images/vandi-pranthan.webp';
+import lokam from '../assets/images/tech-lokam.webp';
+import facts from '../assets/images/facts-in-frames.webp';
 import Video from '../components/Video';
 import { resolveImage } from '../lib/products';
 import { loadVideos } from '../lib/videos';
@@ -22,6 +26,13 @@ const moreChannels = [
   { name: 'DIVINES PC SUPPORT', about: 'Help with computer problems', url: 'https://www.youtube.com/@divinespcsupport3960', image: support },
 ];
 
+const aiChannels = [
+  { name: 'Mamante Garage', about: 'Car tips and facts in Malayalam', url: 'https://www.youtube.com/@MamanteGarage', image: garage },
+  { name: 'Vandi Pranthan Kerala', about: 'Imaginary vehicles and wild what-ifs', url: 'https://www.youtube.com/@KLVandiPranthan', image: vandi },
+  { name: 'Tech Lokam Daily', about: 'Daily tech news in Malayalam', url: 'https://www.youtube.com/@techlokamdaily', image: lokam },
+  { name: 'Facts in Frames', about: 'Surprising facts about your brain and body', url: 'https://www.youtube.com/channel/UC9Lz_yi387Kna6C24C1_y2w', image: facts },
+];
+
 const projects = [
   { name: 'Phoenix Movie Box', about: 'A self-hosted movie streaming platform. Movies are stored on and streamed directly from my home server.', url: 'https://movies.phoenixserver.space', action: 'Open Movie Box' },
   { name: 'YouTube Video/Audio Downloader', about: 'A simple, easy-to-use tool for downloading YouTube videos and music with just a link.', url: 'https://yt.phoenixserver.space', action: 'Open the downloader' },
@@ -29,6 +40,23 @@ const projects = [
 
 const shelf = ['rog-strix-g15', 'Axxis-helmet-eagle-sv', 'dji-gimbal-om-4-se', 'boya-m1-pro-microphone'].map(resolveImage).filter(Boolean);
 const outside = { target: '_blank', rel: 'noopener noreferrer' };
+
+function ChannelList({ className, items }) {
+  return (
+    <ul className={className}>
+      {items.map((c) => (
+        <li key={c.name}>
+          <a href={c.url} {...outside}>
+            <img src={c.image} alt="" width="176" height="176" loading="lazy" />
+            <span className="channel-name">{c.name}</span>
+            <span className="channel-about">{c.about}</span>
+            <span className="channel-action">Watch on YouTube</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Home() {
   const { data } = useRemote('videos', loadVideos);
@@ -43,7 +71,7 @@ export default function Home() {
         <div className="wrap hero-row">
           <div className="hero-copy">
             <h1>Curiosity takes many forms.</h1>
-            <p className="lead">I’m Sourav, the creator behind TheDIVINEcasteR. I share tech, gaming, travel, music and computer help from Kerala, India, across five YouTube channels.</p>
+            <p className="lead">I’m Sourav, the creator behind TheDIVINEcasteR. I make videos about tech, gaming, travel and more from Kerala, India, and run a family of AI-made channels too.</p>
             <div className="actions">
               <a className="button" href="#channels">See my channels</a>
               <Link className="button quiet" to="/contact">Work with me</Link>
@@ -54,31 +82,14 @@ export default function Home() {
       </section>
 
       <section className="wrap section" id="channels">
-        <h2>Five channels. Pick your passion.</h2>
-        <ul className="channels">
-          {channels.map((c) => (
-            <li key={c.name}>
-              <a href={c.url} {...outside}>
-                <img src={c.image} alt="" width="176" height="176" loading="lazy" />
-                <span className="channel-name">{c.name}</span>
-                <span className="channel-about">{c.about}</span>
-                <span className="channel-action">Watch on YouTube</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <ul className="more-channels">
-          {moreChannels.map((c) => (
-            <li key={c.name}>
-              <a href={c.url} {...outside}>
-                <img src={c.image} alt="" width="176" height="176" loading="lazy" />
-                <span className="channel-name">{c.name}</span>
-                <span className="channel-about">{c.about}</span>
-                <span className="channel-action">Watch on YouTube</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <h2>Pick your passion</h2>
+        <ChannelList className="channels" items={channels} />
+        <ChannelList className="more-channels" items={moreChannels} />
+        <div className="ai-channels">
+          <h2>My AI channels</h2>
+          <p className="lead">Short videos made with AI, from garage talk to flying buses.</p>
+          <ChannelList className="more-channels four" items={aiChannels} />
+        </div>
       </section>
 
       {picks.length > 0 && (

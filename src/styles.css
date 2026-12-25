@@ -78,6 +78,8 @@ main:focus { outline: none; }
 .channel-action { grid-column: 3; grid-row: 1 / span 2; color: var(--cyan); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 .channels a:hover .channel-name { color: var(--cyan); }
 .more-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; padding-top: 1.75rem; }
+.more-channels.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.ai-channels { margin-top: 4.5rem; }
 .more-channels a { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 1.1rem; align-content: start; color: var(--text); text-decoration: none; }
 .more-channels img { grid-row: 1 / span 3; width: 72px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .more-channels .channel-name { font-size: 2rem; }
@@ -196,6 +198,7 @@ input:not([type=checkbox], [type=radio]), select, textarea { width: 100%; min-he
   .profiles dl { grid-column: 1 / -1; grid-row: 2; padding-left: calc(28px + 1.1rem); }
   .band-row { grid-template-columns: 1fr; gap: 2rem; }
   .panels, .more-channels { grid-template-columns: 1fr; }
+  .more-channels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -212,6 +215,7 @@ input:not([type=checkbox], [type=radio]), select, textarea { width: 100%; min-he
   .hero-photo { width: 104%; margin: 0 -2%; }
   .channels a { grid-template-columns: 72px 1fr; column-gap: 1.1rem; }
   .channels img { width: 72px; grid-row: 1 / span 3; align-self: start; }
+  .more-channels.four { grid-template-columns: 1fr; }
   .channel-action { grid-column: 2; grid-row: auto; margin-top: .5rem; }
   .projects, .donate, .split { grid-template-columns: 1fr; }
   .qr { justify-self: start; }
