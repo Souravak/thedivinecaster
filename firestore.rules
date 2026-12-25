@@ -1,0 +1,26 @@
+rules_version = '2';
+// DRAFT. Not published. Replace OWNER_EMAIL with the Google address you use to sign in to Private data,
+// then paste this into Firebase console > Firestore Database > Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@thedivinecaster.com';
+    }
+    function isOwner() {
+      return request.auth != null && request.auth.token.email == 'OWNER_EMAIL';
+    }
+
+    // What the public site shows.
+    match /controller/{id}      { allow read: if true; allow write: if isAdmin(); }
+    match /data/{id}            { allow read: if true; allow write: if isAdmin(); }
+    match /products/{id}        { allow read: if true; allow write: if isAdmin(); }
+    match /videolink/{id}       { allow read: if true; allow write: if isAdmin(); }
+    match /version-current/{id} { allow read: if true; allow write: if false; }
+
+    // Links to personal documents.
+    match /private-data/{id}    { allow read: if isOwner(); allow write: if isAdmin(); }
+
+    // Everything else is closed. The deploy script uses the admin key, which skips these rules.
+    match /{document=**}        { allow read, write: if false; }
+  }
+}

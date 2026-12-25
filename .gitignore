@@ -1,29 +1,15 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
 
 # production
 /build
 
-# misc
+# local settings and logs
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
+.env*.local
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
-# Resolving git vulnerability
-package-lock.json
-
-# Google Cloud credentials
-src/serviceAccountKey.json
+# Never commit these: admin key and private document links
+serviceAccountKey.json
+*serviceAccount*.json
+/private-links.local.json
