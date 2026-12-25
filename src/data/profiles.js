@@ -7,6 +7,9 @@ import { faMugHot } from '@fortawesome/free-solid-svg-icons';
 export const profiles = [
   { key: 'youtubetdc', name: 'YouTube', handle: 'TheDIVINEcasteR', url: 'https://www.youtube.com/thedivinecaster', icon: faYoutube, action: 'Subscribe', note: 'Tech talks, unboxing and reviews. Since February 2017.', stats: { subscribers: 'subscribers', videos: 'videos', views: 'views' } },
   { key: 'youtubedg', name: 'YouTube', handle: 'DIVINES GAMING', url: 'https://www.youtube.com/@divinesgaming', icon: faYoutube, action: 'Subscribe', note: 'Gaming and play. Since December 2019.', stats: { subscribers: 'subscribers', videos: 'videos', views: 'views' } },
+  { key: 'youtubesrv', name: 'YouTube', handle: 'SRV Travel Vlogs', url: 'https://www.youtube.com/@srvtravelvlogs', icon: faYoutube, action: 'Subscribe', note: 'Rides, roads and travel.' },
+  { key: 'youtubemusic', name: 'YouTube', handle: 'MUSIC HEART', url: 'https://www.youtube.com/@musicheart-dvn', icon: faYoutube, action: 'Subscribe', note: 'Bass-boosted remixes.' },
+  { key: 'youtubesupport', name: 'YouTube', handle: 'DIVINES PC SUPPORT', url: 'https://www.youtube.com/@divinespcsupport3960', icon: faYoutube, action: 'Subscribe', note: 'Help with computer problems.' },
   { key: 'instagram', name: 'Instagram', handle: '@thedivinecaster', url: 'https://www.instagram.com/thedivinecaster', icon: faInstagram, action: 'Follow', stats: { followers: 'followers', posts: 'posts', following: 'following' } },
   { key: 'threads', name: 'Threads', handle: '@thedivinecaster', url: 'https://www.threads.net/@thedivinecaster', icon: faThreads, action: 'Follow', stats: { threads: 'threads', replies: 'replies', reposts: 'reposts' } },
   { key: 'x', name: 'X', handle: '@thedivinecaster', url: 'https://twitter.com/thedivinecaster', icon: faXTwitter, action: 'Follow', stats: { followers: 'followers', tweets: 'posts', retweets: 'reposts' } },

@@ -10,7 +10,7 @@ export default function About() {
   return (
     <section className="wrap page">
       <h1>Find me everywhere</h1>
-      <p className="lead">I’m Sourav, a video creator from Kerala, India. TheDIVINEcasteR is tech talks, unboxing and reviews. DIVINES GAMING is where I play.</p>
+      <p className="lead">I’m Sourav, a video creator from Kerala, India. TheDIVINEcasteR is tech talks, unboxing and reviews. DIVINES GAMING is where I play. I also run channels for travel, music and computer help.</p>
       <ul className="profiles">
         {profiles.map((p) => (
           <li key={p.key}>
@@ -18,11 +18,13 @@ export default function About() {
               <Icon icon={p.icon} />
               <div><h2>{p.name}</h2><p>{p.handle}</p></div>
             </div>
-            <dl>
-              {Object.entries(p.stats).map(([field, label]) => (
-                <div key={field}><dt>{label}</dt><dd>{counts[p.key]?.[field] ?? '–'}</dd></div>
-              ))}
-            </dl>
+            {p.stats && (
+              <dl>
+                {Object.entries(p.stats).map(([field, label]) => (
+                  <div key={field}><dt>{label}</dt><dd>{counts[p.key]?.[field] ?? '–'}</dd></div>
+                ))}
+              </dl>
+            )}
             <a className="button quiet" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.action}: ${p.handle} on ${p.name}`}>{p.action}</a>
             {p.note && <p className="profile-note">{p.note}</p>}
           </li>

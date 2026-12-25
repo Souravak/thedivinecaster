@@ -77,6 +77,12 @@ main:focus { outline: none; }
 .channel-about { grid-column: 2; align-self: start; margin-top: .4rem; color: var(--muted); }
 .channel-action { grid-column: 3; grid-row: 1 / span 2; color: var(--cyan); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 .channels a:hover .channel-name { color: var(--cyan); }
+.more-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; padding-top: 1.75rem; }
+.more-channels a { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 1.1rem; align-content: start; color: var(--text); text-decoration: none; }
+.more-channels img { grid-row: 1 / span 3; width: 72px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.more-channels .channel-name { font-size: 2rem; }
+.more-channels .channel-action { grid-column: 2; grid-row: auto; margin-top: .4rem; }
+.more-channels a:hover .channel-name { color: var(--cyan); }
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 2rem 1.5rem; margin-top: 1.75rem; }
 .video-frame { aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
 .video-frame iframe, .video-frame button, .video-frame img { width: 100%; height: 100%; border: 0; padding: 0; display: block; }
@@ -106,6 +112,7 @@ main:focus { outline: none; }
 .profile-id h2 { font-size: 1.75rem; }
 .profile-id p { color: var(--muted); overflow-wrap: anywhere; }
 .profile-note { grid-column: 1 / -1; padding-left: calc(28px + 1.1rem); color: var(--muted); }
+.profiles .button { grid-column: -2; grid-row: 1; }
 .profiles dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .profiles dl div { display: flex; flex-direction: column-reverse; }
 .profiles dt { color: var(--muted); font-size: .9375rem; }
@@ -188,7 +195,7 @@ input:not([type=checkbox], [type=radio]), select, textarea { width: 100%; min-he
   .profiles li { grid-template-columns: minmax(0, 1fr) auto; }
   .profiles dl { grid-column: 1 / -1; grid-row: 2; padding-left: calc(28px + 1.1rem); }
   .band-row { grid-template-columns: 1fr; gap: 2rem; }
-  .panels { grid-template-columns: 1fr; }
+  .panels, .more-channels { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {

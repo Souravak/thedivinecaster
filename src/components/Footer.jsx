@@ -4,7 +4,7 @@ import { coffee, profiles } from '../data/profiles';
 import { readDoc } from '../lib/backend';
 import { useRemote } from '../lib/useRemote';
 
-const socials = [...profiles.filter((p) => p.key !== 'youtubedg'), coffee];
+const socials = [...profiles.filter((p) => p.key === 'youtubetdc' || p.name !== 'YouTube'), coffee];
 
 export default function Footer() {
   const { data } = useRemote('version', () => readDoc('version-current', 'current-version'));

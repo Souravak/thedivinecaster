@@ -3,6 +3,9 @@ import large from '../assets/sourav-1000.webp';
 import small from '../assets/sourav-560.webp';
 import tdc from '../assets/images/profile-picture.jpg';
 import dg from '../assets/images/profile-picture-dg.jpg';
+import srv from '../assets/images/srv.webp';
+import music from '../assets/images/music-heart.webp';
+import support from '../assets/images/pc-support.webp';
 import Video from '../components/Video';
 import { resolveImage } from '../lib/products';
 import { loadVideos } from '../lib/videos';
@@ -11,6 +14,12 @@ import { useRemote } from '../lib/useRemote';
 const channels = [
   { name: 'TheDIVINEcasteR', about: 'Tech and everyday finds', url: 'https://www.youtube.com/thedivinecaster', image: tdc },
   { name: 'DIVINES GAMING', about: 'Gaming and play', url: 'https://www.youtube.com/@divinesgaming', image: dg },
+];
+
+const moreChannels = [
+  { name: 'SRV Travel Vlogs', about: 'Rides, roads and travel', url: 'https://www.youtube.com/@srvtravelvlogs', image: srv },
+  { name: 'MUSIC HEART', about: 'Bass-boosted remixes', url: 'https://www.youtube.com/@musicheart-dvn', image: music },
+  { name: 'DIVINES PC SUPPORT', about: 'Help with computer problems', url: 'https://www.youtube.com/@divinespcsupport3960', image: support },
 ];
 
 const projects = [
@@ -34,7 +43,7 @@ export default function Home() {
         <div className="wrap hero-row">
           <div className="hero-copy">
             <h1>Curiosity takes many forms.</h1>
-            <p className="lead">I’m Sourav, the creator behind TheDIVINEcasteR. I share tech discoveries and gaming adventures from Kerala, India, across two YouTube channels.</p>
+            <p className="lead">I’m Sourav, the creator behind TheDIVINEcasteR. I share tech, gaming, travel, music and computer help from Kerala, India, across five YouTube channels.</p>
             <div className="actions">
               <a className="button" href="#channels">See my channels</a>
               <Link className="button quiet" to="/contact">Work with me</Link>
@@ -45,9 +54,21 @@ export default function Home() {
       </section>
 
       <section className="wrap section" id="channels">
-        <h2>Two channels. Two different passions.</h2>
+        <h2>Five channels. Pick your passion.</h2>
         <ul className="channels">
           {channels.map((c) => (
+            <li key={c.name}>
+              <a href={c.url} {...outside}>
+                <img src={c.image} alt="" width="176" height="176" loading="lazy" />
+                <span className="channel-name">{c.name}</span>
+                <span className="channel-about">{c.about}</span>
+                <span className="channel-action">Watch on YouTube</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul className="more-channels">
+          {moreChannels.map((c) => (
             <li key={c.name}>
               <a href={c.url} {...outside}>
                 <img src={c.image} alt="" width="176" height="176" loading="lazy" />

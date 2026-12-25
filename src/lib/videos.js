@@ -6,9 +6,9 @@ import { youtubeId } from './youtube';
 export const channels = [
   { flag: 'tdc', doc: 'tdclink', name: 'TheDIVINEcasteR', url: 'https://www.youtube.com/thedivinecaster' },
   { flag: 'dg', doc: 'dglink', name: 'DIVINES GAMING', url: 'https://www.youtube.com/@divinesgaming' },
-  { flag: 'srvtv', doc: 'srvtvlink', name: 'SRV Travel Vlogs' },
-  { flag: 'dmh', doc: 'dmhlink', name: 'DIVINES MUSIC HEART' },
-  { flag: 'dpcs', doc: 'dpcslink', name: 'DIVINES PC SUPPORT' },
+  { flag: 'srvtv', doc: 'srvtvlink', name: 'SRV Travel Vlogs', url: 'https://www.youtube.com/@srvtravelvlogs' },
+  { flag: 'dmh', doc: 'dmhlink', name: 'MUSIC HEART', url: 'https://www.youtube.com/@musicheart-dvn' },
+  { flag: 'dpcs', doc: 'dpcslink', name: 'DIVINES PC SUPPORT', url: 'https://www.youtube.com/@divinespcsupport3960' },
   { flag: 'dch', doc: 'dchlink', name: 'DIVINES COOKING HUB' },
 ];
 
